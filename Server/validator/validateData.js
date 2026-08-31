@@ -11,6 +11,7 @@ export default function validateData(data){
         title: z.string({
             required_error: "validation fail: 'title' is required"
         }).trim().min(1),
+        title_english: z.string().nullable(),
         episodes: z.number().int().nonnegative().nullable(),
 
         status: z.enum(["Finished Airing", "Not Yet Aired", "Currently Airing"]),
