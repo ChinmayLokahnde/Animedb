@@ -15,6 +15,8 @@ const pool = new Pool({
 
 })
 
+console.log(process.env.DB_NAME);
+
 pool.connect()
 .then(()=> {
     console.log("postgres connected")

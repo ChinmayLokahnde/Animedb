@@ -2,6 +2,8 @@ export default function transformData(data){
    const {
     mal_id: external_id,
     title: title,
+    title_english,
+    titles,
     synopsis: description,
     episodes: episodes,
     status: status,
@@ -16,9 +18,13 @@ export default function transformData(data){
     }
    } = data
 
+   const englishTitle = titles?.find(
+    (item) => item.type === "English"
+    )?.title;
+
    const transform ={
     external_id,
-    title,
+    title: englishTitle || title_english || title,
     description,
     episodes,
     status,
