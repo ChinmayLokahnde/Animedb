@@ -4,6 +4,8 @@ export default function transformData(data){
     title: title,
     title_english,
     titles,
+    score,
+    rating,
     synopsis: description,
     episodes: episodes,
     status: status,
@@ -25,6 +27,8 @@ export default function transformData(data){
    const transform ={
     external_id,
     title: englishTitle || title_english || title,
+    score,
+    rating,
     description,
     episodes,
     status,

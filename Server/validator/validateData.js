@@ -29,7 +29,11 @@ export default function validateData(data){
         aired: z.object({
             from: z.string().nullable(),
             to: z.string().nullable()
-        })
+        }),
+
+        score: z.number().nullable(),
+
+        rating: z.string().nullable(),
 
     })
     const result = validator.safeParse(data);

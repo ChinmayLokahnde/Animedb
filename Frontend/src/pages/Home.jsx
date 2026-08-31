@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { getAllAnime, getPaginatedAnimes } from "../api/AnimeApi";
+import { getPaginatedAnimes } from "../api/AnimeApi";
 import AnimeCard from "../components/AnimeCard";
 import { useSearchParams } from "react-router-dom";
 

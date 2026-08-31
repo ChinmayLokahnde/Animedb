@@ -37,6 +37,16 @@ export default function AnimeDetails() {
         );
     }
 
+    function formatDate(date) {
+        if(!date) return "Unknown"
+
+        return new Date(date).toLocaleDateString("en-US", {
+            day: "numeric",
+            month:"long",
+            year: "numeric"
+        });
+    }
+
     return (
         <div className="min-h-screen bg-[#EEDFC4] py-12 px-6">
 
@@ -123,7 +133,7 @@ export default function AnimeDetails() {
                                 </p>
 
                                 <p className="mt-2 text-xl font-bold">
-                                    {anime.aired_from}
+                                    {formatDate(anime.aired_from)}
                                 </p>
                             </div>
 
