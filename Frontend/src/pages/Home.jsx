@@ -9,6 +9,7 @@ export function Home() {
     
     const[pagination, setPagination] = useState(null);
     const[searchParams, setSearchParams] = useSearchParams();
+    const[search, setSearch] = useState();
 
     const page = Number(searchParams.get("page")) || 1;
 
@@ -23,11 +24,32 @@ export function Home() {
         fetchAnime();
     }, [page]);
 
+    const searchAnime = anime.filter((item) => item.title.toLowerCase().includes(search?.toLowerCase() || ""));
+
 
     return(
         <div className="min-h-screen bg-[#EEDFC4] py-16 px-8">
         <div className="mx-auto max-w-7xl">
             <h1 className="mb-10 text-5xl font-bold text-[#2C2C2C]">AnimeDB</h1>
+
+            <input
+            type="text"
+            placeholder="Search anime..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="mb-10 w-full max-w-md border-2 border-[#3B2F2A] px-4 py-3 text-lg outline-none"
+        />
+
+        
+        <div className="grid justify-items-center gap-x-14 gap-y-16 sm:grid-cols-2 xl:grid-cols-3">
+            {searchAnime.map((item) => (
+                <AnimeCard
+                    key={item.id}
+                    anime={item}
+                    page={page}
+                />
+            ))}
+        </div>
 
             <div className="grid justify-items-center gap-x-14 gap-y-16 sm:grid-cols-2 xl:grid-cols-3">
                 {anime.map(item =>(
