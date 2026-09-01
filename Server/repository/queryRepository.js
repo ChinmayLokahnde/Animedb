@@ -7,12 +7,47 @@ export async function getAllAnimeFromDb() {
 }
 
 export async function findAnimeById(id) {
-    const result = await pool.query("SELECT * FROM anime WHERE id = $1",
+    const animeResult = await pool.query(
+        "SELECT * FROM anime WHERE id = $1",
         [id]
     );
 
-    return result.rows;
+    if (animeResult.rows.length === 0) {
+        return null;
+    }
+
+    const anime = animeResult.rows[0];
+
+    const genresResult = await pool.query(
+        `
+        SELECT genres.id, genres.name
+        FROM genres
+        JOIN anime_genres
+        ON genres.id = anime_genres.genre_id
+        WHERE anime_genres.anime_id = $1
+        `,
+        [id]
+    );
+
+    const studiosResult = await pool.query(
+        `
+        SELECT studios.id, studios.name
+        FROM studios
+        JOIN anime_studios
+        ON studios.id = anime_studios.studio_id
+        WHERE anime_studios.anime_id = $1
+        `,
+        [id]
+    );
+
+    return {
+        ...anime,
+        genres: genresResult.rows,
+        studios: studiosResult.rows
+    };
 }
+
+
 
 export async function findAnimeAiring() {
     const result = await pool.query("SELECT * FROM anime WHERE status = 'Currently Airing'");

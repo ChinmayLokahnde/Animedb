@@ -1,7 +1,7 @@
 import z from "zod";
 
 
-export default function validateData(data){
+export function validateData(data){
     const validator = z.object({
         mal_id: z.number({
             required_error: "mal_id is missing from Jikan response.",
@@ -13,6 +13,9 @@ export default function validateData(data){
         }).trim().min(1),
         title_english: z.string().nullable(),
         episodes: z.number().int().nonnegative().nullable(),
+        score: z.number().nullable(),
+
+        rating: z.string().nullable(),
 
         status: z.enum(["Finished Airing", "Not Yet Aired", "Currently Airing"]),
         
@@ -29,11 +32,9 @@ export default function validateData(data){
         aired: z.object({
             from: z.string().nullable(),
             to: z.string().nullable()
-        }),
+        })
 
-        score: z.number().nullable(),
-
-        rating: z.string().nullable(),
+        
 
     })
     const result = validator.safeParse(data);
@@ -48,4 +49,47 @@ export default function validateData(data){
         isValid: true,
         data: result.data
     }
+}
+
+export function validateGenre(data) {
+    const validator = z.object({
+        mal_id: z.number().int().positive(),
+        name: z.string().trim().min(1)
+    });
+
+    const result = validator.safeParse(data);
+
+    if (!result.success) {
+        return {
+            isValid: false,
+            errors: result.error.flatten().fieldErrors
+        };
+    }
+
+    return {
+        isValid: true,
+        data: result.data
+    };
+}
+
+
+export function validateStudio(data) {
+    const validator = z.object({
+        mal_id: z.number().int().positive(),
+        name: z.string().trim().min(1)
+    });
+
+    const result = validator.safeParse(data);
+
+    if (!result.success) {
+        return {
+            isValid: false,
+            errors: result.error.flatten().fieldErrors
+        };
+    }
+
+    return {
+        isValid: true,
+        data: result.data
+    };
 }

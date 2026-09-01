@@ -36,3 +36,64 @@ export default async function insertAnime(anime){
 
     return result.rows[0]
 }
+
+export async function insertGenre(genre){
+    const query = `
+        INSERT INTO genres (external_id, name)
+        VALUES ($1, $2)
+        ON CONFLICT (external_id)
+        DO UPDATE SET name = EXCLUDED.name
+
+        RETURNING *;
+        `;
+        const result = await pool.query(query, [
+        genre.external_id,
+        genre.name
+        ]);
+
+        return result.rows[0];
+
+}
+
+export async function insertAnimeGenre(animeId, genreId) {
+    const query = `
+        INSERT INTO anime_genres (anime_id, genre_id)
+        VALUES ($1, $2)
+        ON CONFLICT DO NOTHING;
+    `;
+
+    await pool.query(query, [animeId, genreId]);
+}
+
+
+
+
+export async function insertStudio(studio) {
+    const query = `
+        INSERT INTO studios (external_id, name)
+        VALUES ($1, $2)
+
+        ON CONFLICT (external_id)
+        DO UPDATE SET name = EXCLUDED.name
+
+        RETURNING *;
+    `;
+
+    const result = await pool.query(query, [
+        studio.external_id,
+        studio.name
+    ]);
+
+    return result.rows[0];
+}
+
+
+export async function insertAnimeStudio(animeId, studioId) {
+    const query = `
+        INSERT INTO anime_studios (anime_id, studio_id)
+        VALUES ($1, $2)
+        ON CONFLICT DO NOTHING;
+    `;
+
+    await pool.query(query, [animeId, studioId]);
+}

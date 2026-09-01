@@ -23,7 +23,8 @@ export default function AnimeDetails() {
     useEffect(() => {
         async function fetchAnime() {
             const data = await getAnimeById(id);
-            setAnime(data[0]);
+            console.log("anime response", data);
+            setAnime(data);
         }
 
         fetchAnime();
@@ -142,10 +143,34 @@ export default function AnimeDetails() {
                                     Genres
                                 </p>
 
-                                <p className="mt-2 text-xl font-bold">
-                                    {anime.genres}
-                                </p>
+                                <div className="mt-2 flex gap-2 flex-wrap">
+                                    {anime.genres?.map((genre) => (
+                                        <span
+                                            key={genre.id}
+                                            className="border-2 border-[#3B2F2A] px-2 py-1 text-sm font-bold"
+                                        >
+                                            {genre.name}
+                                        </span>
+                                    ))}
+                                </div>
                             </div>
+
+                            <div>
+                            <p className="text-xs font-black uppercase tracking-[4px] text-[#782F22]">
+                                Studios
+                            </p>
+
+                            <div className="mt-2 flex gap-2 flex-wrap">
+                                {anime.studios?.map((studio) => (
+                                    <span
+                                        key={studio.id}
+                                        className="border-2 border-[#3B2F2A] px-2 py-1 text-sm font-bold"
+                                    >
+                                        {studio.name}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
 
                         </div>
 
